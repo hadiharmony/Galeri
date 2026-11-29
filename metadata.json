@@ -1,0 +1,6 @@
+{
+  "name": "GaleriKatalog",
+  "description": "Aplikasi galeri foto dan video minimalis berbasis penyimpanan online dengan grid kategori produk, grid media 3x3, dan pratinjau layar penuh lengkap dengan karosel thumbnail.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

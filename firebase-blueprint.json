@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "Album": {
+      "title": "Album",
+      "description": "A category or product folder in the minimalist online photo and video gallery.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display name of the product or fabric/material series."
+        },
+        "categoryType": {
+          "type": "string",
+          "enum": ["product", "fabric"],
+          "description": "Whether this gallery entry is a product or a fabric/material series."
+        },
+        "coverUrl": {
+          "type": "string",
+          "description": "Optional cover image URL or compressed JPEG data URI for the 4-column catalog tile."
+        },
+        "mediaCount": {
+          "type": "integer",
+          "description": "Cached count of photos and videos inside this category."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the category was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the category was last updated."
+        }
+      },
+      "required": ["userId", "title", "categoryType", "mediaCount", "createdAt", "updatedAt"]
+    },
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "A photo or video item stored inside a category/product album.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "albumId": {
+          "type": "string",
+          "description": "Parent album/category document ID."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["photo", "video"],
+          "description": "Media type: photo or video."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "description": "Online HTTPS URL, compressed JPEG data URI, or device content URI."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "Optional preview thumbnail image URL or compressed JPEG data URI for videos."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the media item was added."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the media item was last updated."
+        }
+      },
+      "required": ["userId", "albumId", "mediaType", "mediaUrl", "createdAt", "updatedAt"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/users/{userId}/albums/{albumId}": {
+      "schema": { "$ref": "#/entities/Album" },
+      "description": "User-owned categories or products displayed in the 4-column home grid."
+    },
+    "/users/{userId}/albums/{albumId}/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaItem" },
+      "description": "Photos and videos belonging to a specific category or product, displayed in the 3x3 grid and full-screen preview."
+    }
+  }
+}
